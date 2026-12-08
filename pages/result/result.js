@@ -1,5 +1,6 @@
 const attempts = require('../../utils/attempts')
-const ad = require('../../utils/ad')
+// 流量主暂未开通，广告能力暂时停用。
+// const ad = require('../../utils/ad')
 const resultEngine = require('../../data/results')
 
 Page({
@@ -53,20 +54,20 @@ Page({
     wx.redirectTo({ url: '/pages/test/test' })
   },
 
-  unlockFortune() {
-    if (this.data.result.fortune) {
-      this.setData({ showFortune: true })
-      return
-    }
-    ad.showRewardedVideo({
-      onReward: () => {
-        const result = Object.assign({}, this.data.result)
-        result.fortune = resultEngine.randomFortune(result.createdAt + result.reportNo)
-        attempts.setLatestResult(result)
-        this.setData({ result, showFortune: true })
-        wx.showToast({ title: '未来来信已送达 💌', icon: 'none' })
-      }
-    })
+  unlockFortuneFromShare() {
+    if (this.data.result.fortune) return
+    const result = Object.assign({}, this.data.result)
+    result.fortune = resultEngine.randomFortune(result.createdAt + result.reportNo)
+    attempts.setLatestResult(result)
+    this.setData({ result, showFortune: true })
+    const reward = attempts.rewardShare()
+    this.refreshAttempts()
+    setTimeout(() => {
+      wx.showToast({
+        title: reward.ok ? '好运已解锁，测评次数 +1' : '未来来信已送达 💌',
+        icon: 'none'
+      })
+    }, 500)
   },
 
   rewardShare() {
@@ -81,7 +82,12 @@ Page({
   },
 
   onShareAppMessage(res) {
-    if (res.from === 'button') this.rewardShare()
+    const purpose = res.target && res.target.dataset ? res.target.dataset.purpose : ''
+    if (res.from === 'button' && purpose === 'fortune') {
+      this.unlockFortuneFromShare()
+    } else if (res.from === 'button') {
+      this.rewardShare()
+    }
     const result = this.data.result
     return {
       title: `我的隐藏人格是「${result.name}」，只有 ${result.rarity}% 的人和我同款`,

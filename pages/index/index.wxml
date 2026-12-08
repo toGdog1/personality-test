@@ -78,16 +78,11 @@
 
     <view wx:if="{{showRecharge}}" class="recharge-card">
       <text class="recharge-title">今日次数暂时用完啦</text>
-      <text class="recharge-desc">让朋友来围观，或者看一小段视频继续玩</text>
-      <view class="recharge-actions">
-        <button class="recharge-btn share" open-type="share">
-          <text>💌</text> 分享 +1 次
-          <text class="limit">{{shareRewards}}/2</text>
-        </button>
-        <button class="recharge-btn video" bindtap="watchAdForAttempt">
-          <text>🎬</text> 看视频 +1 次
-        </button>
-      </view>
+      <text class="recharge-desc">邀请朋友来围观，就能继续探索隐藏人格</text>
+      <button class="recharge-btn share recharge-wide" open-type="share">
+        <text>💌</text> 分享好友，测评次数 +1
+        <text class="limit">{{shareRewards}}/2</text>
+      </button>
     </view>
 
     <button wx:if="{{latest}}" class="latest-link" bindtap="openLatest">

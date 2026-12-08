@@ -25,7 +25,7 @@ Page({
       if (!attempts.consume()) {
         wx.showModal({
           title: '今天的次数用完啦',
-          content: '回到首页分享或看视频，就可以继续探索。',
+          content: '回到首页分享给朋友，就可以继续探索。',
           showCancel: false,
           success: () => wx.navigateBack()
         })

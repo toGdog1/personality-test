@@ -1,5 +1,6 @@
 const attempts = require('../../utils/attempts')
-const ad = require('../../utils/ad')
+// 流量主暂未开通，广告能力暂时停用。
+// const ad = require('../../utils/ad')
 
 Page({
   data: {
@@ -54,7 +55,7 @@ Page({
     if (this.data.available <= 0) {
       wx.showModal({
         title: '今日灵魂扫描已用完',
-        content: '分享给朋友或看一小段视频，就能再获得 1 次测评机会。',
+        content: '分享给朋友，就能再获得 1 次测评机会。',
         confirmText: '知道啦',
         showCancel: false
       })
@@ -65,16 +66,6 @@ Page({
 
   openLatest() {
     wx.navigateTo({ url: '/pages/result/result' })
-  },
-
-  watchAdForAttempt() {
-    ad.showRewardedVideo({
-      onReward: () => {
-        attempts.rewardAd()
-        this.refreshState()
-        wx.showToast({ title: '测评次数 +1 ✨', icon: 'none' })
-      }
-    })
   },
 
   rewardShare() {

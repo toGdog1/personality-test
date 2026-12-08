@@ -82,8 +82,8 @@
         <view class="blur-lines"><text></text><text></text><text></text></view>
         <view class="lock-badge">🔒</view>
         <text class="lock-title">有一封未来来信等待签收</text>
-        <text class="lock-desc">看一小段视频，让宇宙信号加载完成</text>
-        <button class="unlock-btn tap-scale" bindtap="unlockFortune">🎬 看视频解锁好运</button>
+        <text class="lock-desc">分享给一位朋友，让宇宙信号加载完成</text>
+        <button class="unlock-btn tap-scale" open-type="share" data-purpose="fortune">💌 分享解锁好运</button>
       </view>
       <view wx:else class="fortune-open">
         <text class="fortune-big-emoji">{{result.fortune.emoji}}</text>

@@ -75,6 +75,7 @@
 .recharge-actions { display: flex; gap: 16rpx; margin-top: 22rpx; }
 .recharge-btn { position: relative; flex: 1; height: 76rpx; margin: 0; padding: 0 10rpx; border-radius: 22rpx; font-size: 23rpx; font-weight: 700; line-height: 76rpx; }
 .recharge-btn.share { color: #684ccf; background: #eee8ff; }.recharge-btn.video { color: #ae4b76; background: #ffe8f1; }
+.recharge-wide { width: 100%; margin-top: 22rpx; }
 .recharge-btn .limit { margin-left: 5rpx; font-size: 17rpx; opacity: .68; }
 .latest-link { margin: 24rpx auto 0; padding: 12rpx 20rpx; color: #7057c8; font-size: 23rpx; line-height: 1.4; background: transparent; }
 .social-proof { display: flex; align-items: center; justify-content: center; margin-top: 34rpx; color: #948a9e; font-size: 20rpx; }
