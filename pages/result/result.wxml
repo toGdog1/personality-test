@@ -1,0 +1,107 @@
+<view wx:if="{{result}}" class="result-page">
+  <view class="result-nav" style="padding-top: {{topInset}}px;">
+    <view class="home-btn tap-scale" bindtap="goHome">⌂</view>
+    <text>我的灵魂说明书</text>
+    <view class="report-no">NO.{{result.reportNo}}</view>
+  </view>
+
+  <view class="hero-result">
+    <view class="confetti c1">✦</view><view class="confetti c2">●</view><view class="confetti c3">✧</view><view class="confetti c4">◆</view>
+    <text class="result-overline">你的隐藏人格是</text>
+    <view class="result-avatar"><text>{{result.emoji}}</text></view>
+    <text class="result-name">{{result.name}}</text>
+    <text class="result-subtitle">{{result.subtitle}}</text>
+    <view class="cosmic-profile">
+      <text>{{result.profile.constellation.emoji}} {{result.profile.constellation.text}}</text>
+      <text class="profile-dot">·</text>
+      <text>{{result.profile.zodiac.emoji}} {{result.profile.zodiac.text}}年伙伴</text>
+    </view>
+    <view class="rare-pill">全宇宙仅 {{result.rarity}}% 的人和你同频</view>
+  </view>
+
+  <view class="report-content">
+    <view class="quote-card">
+      <text class="quote-mark">“</text>
+      <text>{{result.quote}}</text>
+      <text class="quote-mark end">”</text>
+    </view>
+
+    <view class="rewind-note">
+      <text class="rewind-emoji">{{result.profile.rewind.emoji}}</text>
+      <view><text>潜意识选择</text><text>如果回到过去，你想重写「{{result.profile.rewind.text}}」</text></view>
+    </view>
+
+    <view class="section-card tags-card">
+      <view class="section-heading"><text class="section-icon">🧬</text><text>你的人格关键词</text></view>
+      <view class="trait-tags">
+        <text wx:for="{{result.traits}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-heading"><text class="section-icon">📊</text><text>灵魂六维图谱</text></view>
+      <view class="dimensions">
+        <view wx:for="{{result.dimensions}}" wx:key="key" class="dimension-row">
+          <view class="dimension-meta">
+            <text><text class="dimension-emoji">{{item.emoji}}</text>{{item.name}}</text>
+            <text class="dimension-label">{{item.label}} · {{item.value}}</text>
+          </view>
+          <view class="dimension-track"><view class="dimension-fill fill-{{index}}" style="width: {{item.value}}%;"></view></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-card prose-card">
+      <view class="section-heading"><text class="section-icon">🪞</text><text>关于真正的你</text></view>
+      <text class="prose">{{result.insight}}</text>
+    </view>
+
+    <view class="section-card prose-card shadow-card">
+      <view class="section-heading"><text class="section-icon">🌧️</text><text>心里的小天气</text></view>
+      <text class="prose">{{result.shadow}}</text>
+      <view class="kind-note">这不是心理诊断，只是一份温柔提醒：情绪持续困扰你时，向可信赖的人或专业人士求助很勇敢。</view>
+    </view>
+
+    <view class="section-card prose-card relation-card">
+      <view class="section-heading"><text class="section-icon">💗</text><text>你的关系使用说明</text></view>
+      <text class="prose">{{result.relation}}</text>
+    </view>
+
+    <view class="advice-card">
+      <view class="advice-badge">今日份灵魂建议</view>
+      <text class="advice-text">{{result.advice}}</text>
+      <text class="advice-star">✦</text>
+    </view>
+
+    <view class="fortune-wrap">
+      <view class="fortune-head">
+        <view><text class="fortune-small">来自未来的悄悄话</text><text class="fortune-title">未来 30 天好运预告</text></view>
+        <text class="fortune-moon">🌙</text>
+      </view>
+      <view wx:if="{{!showFortune}}" class="fortune-locked">
+        <view class="blur-lines"><text></text><text></text><text></text></view>
+        <view class="lock-badge">🔒</view>
+        <text class="lock-title">有一封未来来信等待签收</text>
+        <text class="lock-desc">看一小段视频，让宇宙信号加载完成</text>
+        <button class="unlock-btn tap-scale" bindtap="unlockFortune">🎬 看视频解锁好运</button>
+      </view>
+      <view wx:else class="fortune-open">
+        <text class="fortune-big-emoji">{{result.fortune.emoji}}</text>
+        <text class="fortune-open-title">{{result.fortune.title}}</text>
+        <text class="fortune-text">{{result.fortune.text}}</text>
+        <view class="lucky-tip">{{result.fortune.lucky}}</view>
+      </view>
+    </view>
+
+    <view class="share-poster">
+      <view class="poster-top"><text>{{result.emoji}}</text><view><text>我的隐藏人格</text><text>{{result.name}}</text></view></view>
+      <view class="poster-tags"><text wx:for="{{result.traits}}" wx:key="*this"># {{item}}</text></view>
+      <view class="poster-bottom"><text>心灵奇遇局 · 灵魂报告</text><text>邀请你来测 →</text></view>
+    </view>
+
+    <button class="primary-btn share-main tap-scale" open-type="share">分享结果，邀请同类围观</button>
+    <text class="share-reward">分享可额外获得 1 次测评机会 · 每日最多 2 次</text>
+    <button class="ghost-btn retest-btn tap-scale" bindtap="retest">再测一次 <text wx:if="{{available > 0}}">（剩 {{available}} 次）</text></button>
+    <text class="result-disclaimer">本结果为趣味娱乐内容，不构成医学、心理或职业建议</text>
+  </view>
+</view>

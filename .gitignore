@@ -1,0 +1,23 @@
+# Dependencies and generated output
+node_modules/
+miniprogram_npm/
+dist/
+coverage/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileprovision
+
+# Editor and operating-system files
+.DS_Store
+*.log
+.idea/
+.vscode/
+
+# WeChat DevTools local-only settings
+project.private.config.json

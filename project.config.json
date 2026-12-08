@@ -1,0 +1,20 @@
+{
+  "description": "心灵奇遇局 - 趣味性格测评微信小程序",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "compileHotReLoad": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.6.5",
+  "appid": "touristappid",
+  "projectname": "personality-oracle",
+  "simulatorType": "wechat",
+  "condition": {}
+}

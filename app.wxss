@@ -1,0 +1,67 @@
+page {
+  min-height: 100%;
+  color: #211a33;
+  background: #f7f3ff;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  --ink: #211a33;
+  --muted: #756d87;
+  --purple: #7357e8;
+  --purple-dark: #5840c8;
+  --pink: #ff6fae;
+  --yellow: #ffd86b;
+  --card: rgba(255, 255, 255, 0.92);
+}
+
+view, text, button, image, scroll-view {
+  box-sizing: border-box;
+}
+
+button {
+  font-family: inherit;
+}
+
+button::after {
+  border: none;
+}
+
+.safe-top {
+  height: env(safe-area-inset-top);
+}
+
+.primary-btn {
+  height: 104rpx;
+  border: 0;
+  border-radius: 52rpx;
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 700;
+  line-height: 104rpx;
+  background: linear-gradient(135deg, #856bf1 0%, #6548dc 58%, #ff6fae 140%);
+  box-shadow: 0 18rpx 38rpx rgba(105, 75, 218, 0.28);
+}
+
+.primary-btn[disabled] {
+  color: rgba(255, 255, 255, 0.75);
+  background: #b7accd;
+  box-shadow: none;
+}
+
+.ghost-btn {
+  height: 92rpx;
+  border: 2rpx solid rgba(115, 87, 232, 0.18);
+  border-radius: 46rpx;
+  color: #6349cf;
+  font-size: 29rpx;
+  font-weight: 650;
+  line-height: 88rpx;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.tap-scale {
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.tap-scale:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}

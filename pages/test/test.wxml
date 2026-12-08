@@ -1,0 +1,49 @@
+<view class="test-page">
+  <view class="ambient ambient-one"></view>
+  <view class="ambient ambient-two"></view>
+
+  <view class="test-nav" style="padding-top: {{topInset}}px;">
+    <view class="back-button tap-scale" bindtap="goBack">‹</view>
+    <view class="nav-center">
+      <text class="nav-label">灵魂扫描中</text>
+      <text class="nav-count">{{currentIndex + 1}} / {{total}}</text>
+    </view>
+    <view class="tiny-oracle">🔮</view>
+  </view>
+
+  <view class="progress-track">
+    <view class="progress-fill" style="width: {{progress}}%;">
+      <view class="progress-spark">✦</view>
+    </view>
+  </view>
+
+  <view wx:if="{{question}}" class="question-shell">
+    <view class="question-head">
+      <view class="kicker"><text>✦</text> {{question.kicker}}</view>
+      <text class="question-title">{{question.title}}</text>
+      <text wx:if="{{question.subtitle}}" class="question-subtitle">{{question.subtitle}}</text>
+    </view>
+
+    <view class="options {{question.layout === 'grid' ? 'grid-options' : 'list-options'}}">
+      <view
+        wx:for="{{question.options}}"
+        wx:key="value"
+        class="option-card tap-scale {{selectedValue === item.value ? 'selected' : ''}}"
+        data-index="{{index}}"
+        bindtap="selectOption"
+      >
+        <view class="option-emoji">{{item.emoji}}</view>
+        <view class="option-copy">
+          <text class="option-text">{{item.text}}</text>
+          <text wx:if="{{item.hint}}" class="option-hint">{{item.hint}}</text>
+        </view>
+        <view class="option-check">{{selectedValue === item.value ? '✓' : '›'}}</view>
+      </view>
+    </view>
+
+    <view class="intuition-tip">
+      <text class="tip-icon">💭</text>
+      <text>别想太久，第一反应更接近真实的你</text>
+    </view>
+  </view>
+</view>
